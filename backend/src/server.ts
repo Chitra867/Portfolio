@@ -1,7 +1,9 @@
+import { env } from './config/env.js'
 import app from './app.js'
 
-const port = 4000
+app.listen(env.port, env.host, () => {
+  const address = `http://${env.host}:${env.port}`
 
-app.listen(port, '127.0.0.1', () => {
-  console.log(`Portfolio API running at http://127.0.0.1:${port}`)
+  console.log(`Portfolio API running at ${address}`)
+  console.log(`Health check: ${address}/api/health`)
 })
