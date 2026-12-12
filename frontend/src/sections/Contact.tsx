@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import './Contact.css'
+import { profile } from '../data/profile'
 
-const contactEmail = 'geevanthapa750@gmail.com'
+const contactEmail = profile.email
 
 type ContactError = {
   field: 'name' | 'message'

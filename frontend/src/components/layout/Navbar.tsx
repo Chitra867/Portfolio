@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { profile } from '../../data/profile'
 import './Navbar.css'
 
 export default function Navbar() {
@@ -28,7 +29,7 @@ export default function Navbar() {
         }}
       >
         <a className="navbar-brand" href="#top" onClick={closeMenu}>
-          Chitra<span>.</span>
+          {profile.firstName}<span>.</span>
         </a>
 
         <button
@@ -56,13 +57,14 @@ export default function Navbar() {
           <a className="navbar-link" href="#projects" onClick={closeMenu}>
             Projects
           </a>
+
           <a className="navbar-link" href="#skills" onClick={closeMenu}>
-  Skills
-</a>
+            Skills
+          </a>
 
           <a
             className="navbar-link"
-            href="https://github.com/Chitra867"
+            href={profile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
@@ -71,12 +73,12 @@ export default function Navbar() {
           </a>
 
           <a
-  className="button button-primary navbar-contact"
-  href="#contact"
-  onClick={closeMenu}
->
-  Contact
-</a>
+            className="button button-primary navbar-contact"
+            href="#contact"
+            onClick={closeMenu}
+          >
+            Contact
+          </a>
         </div>
       </nav>
     </header>

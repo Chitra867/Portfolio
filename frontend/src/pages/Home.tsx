@@ -1,32 +1,31 @@
+import { profile } from '../data/profile'
 import About from '../sections/About'
 import Projects from '../sections/Projects'
 import Skills from '../sections/Skills'
 import Contact from '../sections/Contact'
+
 export default function Home() {
   return (
     <main>
       <section className="home">
         <p className="eyebrow">
-          SOFTWARE DEVELOPER · KATHMANDU, NEPAL
+          {profile.role.toUpperCase()} · {profile.location.toUpperCase()}
         </p>
 
         <h1>
-          Hi, I’m <span>Chitra.</span>
+          Hi, I’m <span>{profile.firstName}.</span>
         </h1>
 
-        <p className="home-description">
-          I build practical web applications with React, .NET, and Python.
-          I enjoy turning ideas into useful digital experiences.
-        </p>
+        <p className="home-description">{profile.introduction}</p>
 
         <div className="home-actions">
           <a className="button button-primary" href="#contact">
-  Get in touch
-</a>
+            Get in touch
+          </a>
 
           <a
             className="button button-secondary"
-            href="https://github.com/Chitra867"
+            href={profile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -36,11 +35,12 @@ export default function Home() {
       </section>
 
       <About
-        name="Chitra Bahadur Thapa Chhetri"
-        location="Kathmandu, Nepal"
-        bio="I enjoy learning through real projects, solving practical problems, and building applications that help people."
+        name={profile.fullName}
+        location={profile.location}
+        bio={profile.bio}
       />
-      <Projects/>
+
+      <Projects />
       <Skills />
       <Contact />
     </main>

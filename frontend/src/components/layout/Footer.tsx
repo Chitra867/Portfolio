@@ -1,3 +1,4 @@
+import { profile } from '../../data/profile'
 import './Footer.css'
 
 const currentYear = new Date().getFullYear()
@@ -7,21 +8,21 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-content">
         <a className="footer-brand" href="#top">
-          Chitra Thapa<span>.</span>
+          {profile.displayName}<span>.</span>
         </a>
 
-        <p>© {currentYear} Chitra Thapa</p>
+        <p>© {currentYear} {profile.displayName}</p>
 
         <nav className="footer-links" aria-label="Footer navigation">
           <a
-            href="https://github.com/Chitra867"
+            href={profile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
             GitHub
           </a>
 
-          <a href="mailto:geevanthapa750@gmail.com">
+          <a href={`mailto:${profile.email}`}>
             Email
           </a>
         </nav>
