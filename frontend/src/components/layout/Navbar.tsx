@@ -9,6 +9,9 @@ export default function Navbar() {
         </a>
 
         <div className="navbar-links">
+            <a className="navbar-link" href="#about">
+  About
+</a>
           <a
             className="navbar-link"
             href="https://github.com/Chitra867"

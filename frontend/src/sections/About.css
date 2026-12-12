@@ -1,0 +1,33 @@
+.about-section {
+  background-color: white;
+  border-top: 1px solid #dde6df;
+}
+
+.about-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.about-content h2 {
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.about-intro,
+.about-description {
+  max-width: 760px;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.about-intro {
+  margin: 0 0 16px;
+}
+
+.about-description {
+  margin: 0;
+  color: #526158;
+}
