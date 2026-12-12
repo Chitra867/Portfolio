@@ -1,6 +1,7 @@
 import About from '../sections/About'
 import Projects from '../sections/Projects'
 import Skills from '../sections/Skills'
+import Contact from '../sections/Contact'
 export default function Home() {
   return (
     <main>
@@ -19,12 +20,9 @@ export default function Home() {
         </p>
 
         <div className="home-actions">
-          <a
-            className="button button-primary"
-            href="mailto:geevanthapa750@gmail.com"
-          >
-            Get in touch
-          </a>
+          <a className="button button-primary" href="#contact">
+  Get in touch
+</a>
 
           <a
             className="button button-secondary"
@@ -44,6 +42,7 @@ export default function Home() {
       />
       <Projects/>
       <Skills />
+      <Contact />
     </main>
   )
 }

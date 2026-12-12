@@ -71,12 +71,12 @@ export default function Navbar() {
           </a>
 
           <a
-            className="button button-primary navbar-contact"
-            href="mailto:geevanthapa750@gmail.com"
-            onClick={closeMenu}
-          >
-            Contact
-          </a>
+  className="button button-primary navbar-contact"
+  href="#contact"
+  onClick={closeMenu}
+>
+  Contact
+</a>
         </div>
       </nav>
     </header>
