@@ -27,3 +27,54 @@
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 24px;
 }
+
+.project-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+  margin-bottom: 16px;
+}
+
+.project-search label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.project-search input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #c9d3cd;
+  border-radius: 8px;
+  background-color: white;
+  color: #17251d;
+  font: inherit;
+}
+
+.project-search input:focus-visible {
+  outline: 3px solid #1d674e;
+  outline-offset: 3px;
+}
+
+.project-results {
+  margin: 0 0 24px;
+  color: #526158;
+  font-size: 0.875rem;
+}
+
+.project-empty {
+  padding: 32px 24px;
+  border: 1px dashed #c9d3cd;
+  border-radius: 12px;
+  background-color: white;
+}
+
+.project-empty h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.project-empty p {
+  margin: 0;
+  color: #526158;
+}
