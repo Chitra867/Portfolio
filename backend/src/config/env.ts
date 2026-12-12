@@ -5,18 +5,40 @@ config({
   quiet: true,
 })
 
+function requiredEnv(key: string): string {
+  const value = process.env[key]
+
+  if (value === undefined || value.trim() === '') {
+    throw new Error(`${key} is required.`)
+  }
+
+  return value
+}
+
+function readPort(key: string, fallback: number): number {
+  const value = Number(process.env[key] ?? fallback)
+
+  if (!Number.isInteger(value) || value < 1 || value > 65535) {
+    throw new Error(`${key} must be an integer between 1 and 65535.`)
+  }
+
+  return value
+}
+
 const host = (process.env.HOST ?? '127.0.0.1').trim()
-const port = Number(process.env.PORT ?? '4000')
 
 if (!host) {
   throw new Error('HOST must not be empty.')
 }
 
-if (!Number.isInteger(port) || port < 1 || port > 65535) {
-  throw new Error('PORT must be an integer between 1 and 65535.')
-}
-
 export const env = {
   host,
-  port,
+  port: readPort('PORT', 4000),
+  database: {
+    host: requiredEnv('PGHOST').trim(),
+    port: readPort('PGPORT', 5432),
+    name: requiredEnv('PGDATABASE').trim(),
+    user: requiredEnv('PGUSER').trim(),
+    password: requiredEnv('PGPASSWORD'),
+  },
 }
