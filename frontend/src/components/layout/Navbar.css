@@ -1,0 +1,50 @@
+.site-header {
+  background-color: white;
+  border-bottom: 1px solid #dde6df;
+}
+
+.navbar {
+  max-width: 1100px;
+  min-height: 80px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.navbar-brand {
+  color: #17251d;
+  font-size: 1.375rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar-brand span {
+  color: #1d674e;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-link {
+  color: #526158;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar-link:hover {
+  color: #1d674e;
+}
+
+.navbar-contact {
+  min-height: 42px;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+}
