@@ -1,0 +1,29 @@
+.projects-section {
+  border-top: 1px solid #dde6df;
+}
+
+.projects-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.projects-content h2 {
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.projects-intro {
+  max-width: 640px;
+  margin: 0 0 32px;
+  color: #526158;
+  font-size: 1.125rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
