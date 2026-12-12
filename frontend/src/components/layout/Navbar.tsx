@@ -56,6 +56,9 @@ export default function Navbar() {
           <a className="navbar-link" href="#projects" onClick={closeMenu}>
             Projects
           </a>
+          <a className="navbar-link" href="#skills" onClick={closeMenu}>
+  Skills
+</a>
 
           <a
             className="navbar-link"

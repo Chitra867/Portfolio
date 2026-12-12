@@ -1,5 +1,6 @@
 import About from '../sections/About'
 import Projects from '../sections/Projects'
+import Skills from '../sections/Skills'
 export default function Home() {
   return (
     <main>
@@ -42,6 +43,7 @@ export default function Home() {
         bio="I enjoy learning through real projects, solving practical problems, and building applications that help people."
       />
       <Projects/>
+      <Skills />
     </main>
   )
 }
