@@ -37,3 +37,9 @@
   color: #1d674e;
   font-size: 0.875rem;
 }
+
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

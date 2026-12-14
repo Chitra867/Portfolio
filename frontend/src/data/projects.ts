@@ -1,28 +1,53 @@
 import type { Project } from '../types/project'
 
-export const projects: Project[] = [
-  {
-    id: 'django-job-portal',
-    title: 'Django Job Portal',
-    description:
-      'A Django-based platform for discovering jobs, submitting applications, and managing recruitment workflows.',
-    technologies: ['Python', 'Django', 'PostgreSQL'],
-    githubUrl: 'https://github.com/Chitra867/Django-job-portal',
-  },
-  {
-    id: 'jarvis-ai',
-    title: 'JARVIS AI',
-    description:
-      'A local AI assistant prototype exploring conversations, voice interaction, and task workflows.',
-    technologies: ['Python', 'FastAPI', 'Ollama'],
-    githubUrl: 'https://github.com/Chitra867/JARVIS-AI',
-  },
-  {
-    id: 'campusconnect',
-    title: 'CampusConnect',
-    description:
-      'A campus event application prototype for discovering events, managing registrations, and organizer workflows.',
-    technologies: ['React Native', 'Expo', 'TypeScript'],
-    githubUrl: 'https://github.com/Chitra867/CampusConnect',
-  },
-]
+function isNullableString(value: unknown): value is string | null {
+  return value === null || typeof value === 'string'
+}
+
+function isProject(value: unknown): value is Project {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  const project = value as Record<string, unknown>
+
+  return (
+    typeof project.id === 'string' &&
+    typeof project.title === 'string' &&
+    typeof project.description === 'string' &&
+    Array.isArray(project.technologies) &&
+    project.technologies.every(
+      (technology: unknown) => typeof technology === 'string',
+    ) &&
+    isNullableString(project.githubUrl) &&
+    isNullableString(project.liveUrl) &&
+    isNullableString(project.imageUrl)
+  )
+}
+
+export async function fetchProjects(
+  signal: AbortSignal,
+): Promise<Project[]> {
+  const response = await fetch('/api/projects', {
+    signal,
+    cache: 'no-store',
+  })
+
+  if (!response.ok) {
+    throw new Error(`Project request failed (${response.status}).`)
+  }
+
+  const data: unknown = await response.json()
+
+  if (
+    typeof data !== 'object' ||
+    data === null ||
+    !('projects' in data) ||
+    !Array.isArray(data.projects) ||
+    !data.projects.every(isProject)
+  ) {
+    throw new Error('Unexpected projects response.')
+  }
+
+  return data.projects
+}

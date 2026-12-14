@@ -3,5 +3,7 @@ export type Project = {
   title: string
   description: string
   technologies: string[]
-  githubUrl: string
+  githubUrl: string | null
+  liveUrl: string | null
+  imageUrl: string | null
 }
